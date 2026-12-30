@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fundamentals desk</title>
+<meta name="description" content="What is moving NQ, ES and gold, explained in plain words. Updated automatically.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#000;--panel:#121212;--line:#333;--ink:#fff;--dim:#b4b4b4;--down:#ff5a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:400 16px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+.band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:22px;font-weight:600}h2{font-size:28px;line-height:1.1;font-weight:600;margin-bottom:16px}h3{font-size:20px;line-height:1.25;font-weight:600}
+.dim{color:var(--dim)}.small{font-size:14px}.dn{color:var(--down)}a{color:inherit;text-underline-offset:3px}
+button,select,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button.main{background:#fff;color:#000;border-color:#fff;font-weight:600}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#fff;color:#000}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header .in>div.row{justify-content:space-between}
+#headline{font-size:clamp(30px,4.6vw,50px);line-height:1.05;font-weight:600;margin:26px 0 12px;max-width:22em;text-wrap:balance}
+#summary{max-width:68ch;font-size:17px}
+#status{min-height:22px;margin-top:10px}
+#mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-block:1px solid #fff}
+#mk article{padding:20px 22px 22px}#mk article+article{border-left:1px solid var(--line)}
+#mk article:first-child{padding-left:0}#mk article:last-child{padding-right:0}
+#mk article>b{font-size:34px;line-height:1.1;font-weight:700;display:block;margin:6px 0 12px}
+.gauge{position:relative;height:10px;background:linear-gradient(90deg,var(--down),#4a4a4a 50%,#fff);margin:0 0 6px}
+.gauge i{position:absolute;top:-6px;width:6px;height:22px;background:#fff;border:1px solid #000;transform:translateX(-50%)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:12px}
+#mk p+p{margin-top:10px}
+#tape{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px;font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){#mk{grid-template-columns:minmax(0,1fr)}#mk article,#mk article:first-child,#mk article:last-child{padding:18px 0}#mk article+article{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<div class="tradingview-widget-container" style="min-height:46px"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[{"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"CMCMARKETS:GOLD","title":"Gold"},{"proName":"INDEX:DXY","title":"Dollar index"}],"showSymbolLogo":false,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"en"}
+</script></div>
+<header class="band"><div class="in">
+ <div class="row"><h1>Fundamentals desk</h1>
+  <button id="bell" aria-pressed="false">Turn on alerts</button></div>
+ <p id="status" class="small dim" role="status">Loading the latest brief…</p>
+ <p id="headline"></p><p id="summary"></p>
+ <div id="mk"></div><p class="small dim" id="tl" style="margin-top:16px" hidden>What the lean is based on (delayed)</p><div id="tape" style="margin-top:4px"></div>
+</div></header>
+
+<style>
+#next{background:#fff;color:#000}#next .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 40px;align-items:center}
+#next h2{margin:2px 0 4px}#clock{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+#next li{margin:6px 0}#next ul{margin:0;padding:0;list-style:none}
+@media(max-width:760px){#next .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="next" class="band" hidden><div class="in"><div><p id="nextWhen"></p><h2 id="nextName"></h2><p id="clock"></p></div><ul id="nextIf"></ul></div></section>
+
+<style>
+#cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:48px}
+#filters{margin-bottom:8px}
+.news{padding:20px 0;border-top:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--dim);margin-bottom:4px}
+.sev{display:inline-flex;gap:3px;align-items:center;color:var(--ink)}.sev i{width:9px;height:9px;border:1px solid #fff}.sev i.on{background:#fff}
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.imp div{background:var(--panel);padding:9px 12px;font-size:15px;line-height:1.3}.imp b{display:block;font-size:14px;color:var(--dim);font-weight:500}
+.news p{max-width:68ch}.news p+p{margin-top:6px}
+.ev{padding:14px 0;border-top:1px solid var(--line)}.ev.past{opacity:.6}.ev ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px}.ev li{margin-top:4px}
+summary{cursor:pointer;min-height:32px;padding:4px 0}
+@media(max-width:900px){#cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band"><div class="in" id="cols">
+ <section><h2>What's moving markets</h2>
+  <div id="filters" class="row"></div><div id="list"></div></section>
+ <section><h2>Coming up</h2><div id="cal"></div></section>
+</div></main>
+
+<style>
+#check{background:var(--panel)}#check textarea{width:100%;background:#000;font-size:17px;margin:12px 0;resize:vertical}
+#ans .imp div{background:#000}#ans{margin-top:18px}
+</style>
+<section id="check" class="band"><div class="in"><h2>Saw a headline? Paste it.</h2>
+ <p class="dim">You get the usual effect on NQ, ES and gold, straight away. Nothing leaves your browser.</p>
+ <textarea id="head" rows="2" aria-label="Headline to check" placeholder="Example: ISM services prices jump to highest since 2023"></textarea>
+ <button class="main" id="ask">Explain the impact</button><div id="ans" role="status"></div></div></section>
+
+<style>
+#rules table{border-collapse:collapse;width:100%}#rules td,#rules th{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+#rules th{font-weight:600}@media(max-width:600px){#rules td,#rules th{font-size:14px;padding-right:8px}}
+</style>
+<section id="rules" class="band"><div class="in"><h2>Rules of thumb</h2>
+ <p class="dim" style="max-width:68ch;margin-bottom:14px">These are the usual first reactions while the Fed is worried about inflation. They break often, so check that price agrees.</p>
+ <table><thead><tr><th>If this happens</th><th>NQ</th><th>ES</th><th>Gold</th></tr></thead><tbody id="rt"></tbody></table>
+ <p class="small dim" style="margin-top:20px;max-width:75ch">Headlines come from public news feeds and belong to their publishers. Stories are sorted and scored automatically, so some will be wrong. The ticker at the top comes from TradingView and shows close cousins of the futures, not the futures themselves. Confirm release times and numbers at the source. This is information, not financial advice. <span id="feeds"></span></p>
+</div></section>
+
+<script type="module">
+import { classify, MARKETS as M, CATEGORIES as CATS } from './rules.mjs';
+const $=i=>document.getElementById(i),MN={NQ:'NQ · Nasdaq',ES:'ES · S&P 500',GC:'GC · Gold'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LEAN={'-2':'Bearish','-1':'Slightly bearish',0:'Mixed',1:'Slightly bullish',2:'Bullish'};
+const IMP={'-2':'▼▼ Strong down','-1':'▼ Down',0:'– Mixed or little',1:'▲ Up',2:'▲▲ Strong up'};
+const cls=n=>n<0?'dn':'';
+const ET=(d,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',...o}).format(new Date(d));
+const stamp=d=>ET(d,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET';
+const ago=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d))/6e4));return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const sev=n=>`<span class="sev" role="img" aria-label="Severity ${+n} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+const impact=x=>`<div class="imp">${M.map(m=>`<div><b>${m==='GC'?'GC (gold)':m}</b><span class="${cls(x[m])}">${IMP[x[m]]??IMP[0]}</span></div>`).join('')}</div>`;
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let B=null,fm='All',fc='All',nextKey='',alerts=false,known=null;const open=new Set();
+function status(){if(!B)return;const old=Date.now()-new Date(B.updatedAt)>45*6e4;$('status').textContent=`Updated ${stamp(B.updatedAt)}, ${ago(B.updatedAt)}.`+(old?' Updates are running late, so check the news yourself before you trade.':'')+(B.feedsDown?' The news feeds are not responding right now, so new stories may be missing.':'')}
+function feed(){const L=B.news.filter(n=>(fm==='All'||n.impact[fm]!==0)&&(fc==='All'||n.category===fc));
+ $('list').innerHTML=L.map(n=>`<article class="news"><div class="meta">${sev(n.severity)}<span>${esc(n.category)}</span><span>${ago(n.time)}</span></div><h3>${esc(n.title)}</h3>${impact(n.impact)}<p>${esc(n.meaning)}</p>${n.watch?`<p><b>Watch:</b> ${esc(n.watch)}</p>`:''}${n.reaction?`<p><b>${{yes:'Price agreed:',no:'Price disagreed:',unclear:'Price after the news:'}[n.agreed]}</b> ${esc(n.reaction)}</p>`:''}<p class="small dim">${n.sources.map(s=>/^https:\/\//.test(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:'').join(' · ')}</p></article>`).join('')||`<p class="news dim">${B.news.length?'No stories match these filters.':'No market-moving stories in the last 24 hours.'}</p>`}
+function filters(){const cs=CATS.filter(c=>B.news.some(n=>n.category===c));if(fc!=='All'&&!cs.includes(fc))fc='All';
+ $('filters').innerHTML=['All',...M].map(m=>`<button data-m="${m}" aria-pressed="${m===fm}">${m==='All'?'All markets':m}</button>`).join('')+`<select id="cat" aria-label="Category"><option value="All">All categories</option>${cs.map(c=>`<option ${c===fc?'selected':''}>${esc(c)}</option>`).join('')}</select>`}
+const ifs=e=>e.scenarios.map(s=>`<li><b>${esc(s.if)}:</b> ${esc(s.then)}</li>`).join('');
+function calendar(){$('cal').innerHTML=B.events.map(e=>{const k=e.name+e.time,p=Date.parse(e.time)<Date.now(),f=[e.actual&&'Result '+e.actual,e.forecast&&'Forecast '+e.forecast,e.prior&&'Prior '+e.prior].filter(Boolean).join(' · ');return`<article class="ev ${p&&!e.actual?'past':''}"><div class="meta">${sev(e.severity)}<span>${stamp(e.time)}${p?' · passed':''}</span></div><h3>${esc(e.name)}</h3>${f?`<p class="small">${esc(f)}</p>`:''}${e.result?`<p class="small"><b>${esc(e.result)}</b> ${esc(e.reaction||'')}</p>`:e.note?`<p class="small dim">${esc(e.note)}</p>`:''}${e.scenarios.length&&!e.actual?`<details class="small" data-k="${esc(k)}" ${open.has(k)?'open':''}><summary>What it could do</summary><ul>${ifs(e)}</ul></details>`:''}</article>`}).join('')||'<p class="dim">The calendar is unavailable right now.</p>'}
+function tick(){if(!B)return;const up=B.events.find(e=>Date.parse(e.time)>Date.now()&&e.severity>=3);$('next').hidden=!up;if(!up)return;
+ if(nextKey!==up.name+up.time){if(nextKey)calendar();nextKey=up.name+up.time;$('nextWhen').textContent='Next big release: '+stamp(up.time);$('nextName').textContent=up.name;$('nextIf').innerHTML=ifs(up)||`<li>${esc(up.note)}</li>`}
+ const s=Math.floor((Date.parse(up.time)-Date.now())/1e3),d=Math.floor(s/86400),p=n=>String(n).padStart(2,'0');$('clock').textContent=(d?d+'d ':'')+p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);
+ if(s<=600&&s>590&&up.severity>=4)notify('In 10 minutes: '+up.name,up.note)}
+function notify(t,b){if(!alerts)return;const k='n:'+t;if(open.has(k))return;open.add(k);try{new Notification(t,{body:b,tag:t})}catch{}}
+function show(){$('headline').textContent=B.headline;$('summary').textContent=B.summary;
+ $('mk').innerHTML=M.map(m=>{const l=B.lean[m];return`<article><span>${esc(MN[m])}</span><b class="${cls(l.score)}">${LEAN[l.score]}</b><div class="gauge"><i style="left:${50+l.score*22}%"></i></div><div class="ends"><span>Bearish</span><span>Bullish</span></div><p>${esc(l.why)}</p><p class="dim"><b>What would flip it:</b> ${esc(l.flip)}</p></article>`}).join('');
+ $('tl').hidden=!B.drivers.length;$('tape').innerHTML=B.drivers.map(t=>`<span>${esc(t.name)} <b>${esc(t.value)}</b> <span class="${t.change[0]==='-'?'dn':'dim'}">${esc(t.change)}</span></span>`).join('');
+ const bad=(B.health||[]).filter(h=>!h.ok).map(h=>h.name);$('feeds').textContent=(bad.length?`Not responding in the last update: ${bad.join(', ')}. `:'')+(B.ai?'Explanations written by AI from the headlines.':'');
+ filters();feed();calendar();tick();status()}
+async function load(){try{const r=await fetch('data/brief.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw 0;const b=await r.json();if(B&&b.updatedAt===B.updatedAt)return;
+  const ids=new Set(b.news.map(n=>n.id));if(known)for(const n of b.news)if(!known.has(n.id)&&n.severity>=4)notify(n.title,M.map(m=>m+': '+IMP[n.impact[m]]).join('   '));known=known?new Set([...known,...ids]):ids;
+  B=b;show()}catch{if(!B)$('status').textContent='The first update has not finished yet. This page checks again every minute.'}}
+$('ask').onclick=()=>{const q=$('head').value.trim();if(!q)return;const r=classify(q,{fedMode:B?.fedMode||'hiking'});
+ $('ans').innerHTML=r?`<div class="meta">${sev(r.severity)}<span>${esc(r.category)}</span></div>${impact(r.impact)}<p style="max-width:68ch">${esc(r.meaning)}</p><p style="max-width:68ch;margin-top:6px"><b>Watch:</b> ${esc(r.watch)}</p><p class="small dim" style="margin-top:6px">Usual effect, based on keywords. It does not check whether the headline is true or already priced in.</p>`:'<p>No clear market theme found. It is probably not a big driver for NQ, ES or gold, or it is worded in a way the rules do not recognise.</p>'};
+$('head').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('ask').click()}};
+const bell=()=>{$('bell').textContent=alerts?'Alerts on':'Turn on alerts';$('bell').setAttribute('aria-pressed',alerts)};
+$('bell').hidden=!('Notification' in window);
+$('bell').onclick=async()=>{if(alerts)alerts=false;else alerts=(await Notification.requestPermission())==='granted';store.set('alerts',alerts?'1':'');bell();if(!alerts&&Notification.permission==='denied')$('bell').textContent='Blocked in browser settings'};
+if('Notification' in window&&Notification.permission==='granted'&&store.get('alerts')){alerts=true;bell()}
+$('filters').onclick=e=>{const m=e.target.dataset?.m;if(m){fm=m;filters();feed();$('filters').querySelector(`[data-m="${m}"]`).focus()}};
+$('filters').onchange=e=>{if(e.target.id==='cat'){fc=e.target.value;feed()}};
+$('cal').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?open.add(k):open.delete(k)},true);
+$('rt').innerHTML=[['Inflation hotter than forecast','▼▼','▼','▼ at first'],['Inflation cooler than forecast','▲▲','▲','▲'],['Jobs much stronger than forecast','▼','Mixed','▼'],['Jobs a bit weaker','▲','▲','▲'],['Jobs collapse (recession fear)','▼','▼▼','▲'],['Fed sounds tougher','▼▼','▼','▼'],['Fed sounds softer','▲▲','▲','▲▲'],['War or attack','▼','▼','▲, unless the dollar surges'],['New tariffs or chip limits','▼▼','▼','Mixed'],['Yields jump','▼▼','▼','▼'],['Dollar jumps','▼','▼','▼▼'],['Oil spikes','▼','▼','Mixed']].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td class="${c[0]==='▼'?'dn':''}">${c}</td>`).join('')}</tr>`).join('');
+load();setInterval(load,60000);setInterval(tick,1000);setInterval(status,30000);
+</script></body></html>

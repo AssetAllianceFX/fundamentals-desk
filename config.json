@@ -1,0 +1,31 @@
+{
+  "fedMode": "hiking",
+  "maxStories": 12,
+  "aiEveryMinutes": 30,
+  "geminiModel": "gemini-3.5-flash-lite",
+  "feeds": [
+    { "name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "official": true },
+    { "name": "CNBC", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html" },
+    { "name": "CNBC Economy", "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html" },
+    { "name": "CNBC Finance", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html" },
+    { "name": "CNBC Technology", "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html" },
+    { "name": "CNBC World", "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html" },
+    { "name": "CNBC Politics", "url": "https://www.cnbc.com/id/10000113/device/rss/rss.html" },
+    { "name": "CNBC Energy", "url": "https://www.cnbc.com/id/19836768/device/rss/rss.html" },
+    { "name": "MarketWatch", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories" },
+    { "name": "WSJ Markets", "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain" },
+    { "name": "Bloomberg", "url": "https://feeds.bloomberg.com/markets/news.rss" }
+  ],
+  "extraEvents": [
+    { "title": "JOLTS Job Openings", "date": "2027-01-05T10:00:00-05:00" },
+    { "title": "Jobs report (nonfarm payrolls)", "date": "2027-01-08T08:30:00-05:00" },
+    { "title": "CPI inflation (December)", "date": "2027-01-13T08:30:00-05:00" },
+    { "title": "PPI inflation (December)", "date": "2027-01-14T08:30:00-05:00" },
+    { "title": "Retail Sales (December)", "date": "2027-01-15T08:30:00-05:00" },
+    { "title": "Fed rate decision", "date": "2027-01-27T14:00:00-05:00" },
+    { "title": "GDP (Q4, first estimate)", "date": "2027-01-28T08:30:00-05:00" },
+    { "title": "PCE inflation (December)", "date": "2027-01-28T08:30:00-05:00" },
+    { "title": "Jobs report (nonfarm payrolls)", "date": "2027-02-05T08:30:00-05:00" },
+    { "title": "CPI inflation (January)", "date": "2027-02-11T08:30:00-05:00" }
+  ]
+}
